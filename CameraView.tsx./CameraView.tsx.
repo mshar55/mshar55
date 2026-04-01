@@ -1,0 +1,46 @@
+export const CAFE_SLOGAN = "Chapati Karak";
+
+export const CUP_EDIT_GUARDRAILS = [
+  "Only make subtle changes to the cup.",
+  "Preserve the cup's overall shape, size, angle, lighting, sleeve, and printed logo placement.",
+  `Keep the cafe slogan exactly as written: "${CAFE_SLOGAN}".`,
+  "Do not translate, paraphrase, restyle, replace, or remove the slogan text.",
+  "Do not change the hand, background, shelves, or scene composition.",
+];
+
+function normalizeRequestedChange(requestedChange?: string): string {
+  const trimmedChange = requestedChange?.trim();
+
+  if (!trimmedChange) {
+    return "Apply a light visual refinement to the cup only.";
+  }
+
+  return trimmedChange.endsWith(".") ? trimmedChange : `${trimmedChange}.`;
+}
+
+export function buildCupEditPrompt(requestedChange?: string): string {
+  const instructions = [
+    `Requested cup change: ${normalizeRequestedChange(requestedChange)}`,
+    ...CUP_EDIT_GUARDRAILS,
+  ];
+
+  return instructions.join(" ");
+}
+
+export type CupEditBrief = {
+  requestedChange: string;
+  protectedSlogan: typeof CAFE_SLOGAN;
+  prompt: string;
+};
+
+export function createCupEditBrief(requestedChange?: string): CupEditBrief {
+  const normalizedChange = normalizeRequestedChange(requestedChange);
+
+  return {
+    requestedChange: normalizedChange,
+    protectedSlogan: CAFE_SLOGAN,
+    prompt: buildCupEditPrompt(normalizedChange),
+  };
+}
+
+export default buildCupEditPrompt;
