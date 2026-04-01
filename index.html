@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapati &amp; Karak – Cup Design</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f5f0eb 0%, #e8ddd4 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .scene {
+      position: relative;
+      width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── Cup ─────────────────────────────────── */
+    .cup {
+      position: relative;
+      width: 200px;
+      height: 260px;
+      background: #ffffff;
+      border-radius: 6px 6px 30px 30px;
+      box-shadow:
+        inset -8px 0 12px rgba(0, 0, 0, 0.04),
+        4px 8px 24px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Slight taper illusion */
+    .cup::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.6) 45%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Rim */
+    .cup-rim {
+      position: absolute;
+      top: -6px;
+      left: -4px;
+      right: -4px;
+      height: 16px;
+      background: #f0ece8;
+      border-radius: 8px 8px 4px 4px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+      z-index: 2;
+    }
+
+    /* ── Sleeve ──────────────────────────────── */
+    .sleeve {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 90px;
+      background: linear-gradient(180deg, #c9a96e 0%, #b8944f 100%);
+      border-radius: 0 0 30px 30px;
+    }
+
+    .sleeve::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    /* ── Branding ────────────────────────────── */
+    .branding {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-top: -20px;
+      border: 2px solid #2c2c2c;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .branding .en {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: #2c2c2c;
+      text-transform: none;
+    }
+
+    .branding .ar {
+      font-family: 'Traditional Arabic', 'Noto Naskh Arabic', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #2c2c2c;
+      direction: rtl;
+      margin-top: 2px;
+    }
+
+    /* ── Shadow under cup ────────────────────── */
+    .cup-shadow {
+      width: 180px;
+      height: 18px;
+      margin-top: 6px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.15) 0%,
+        transparent 70%
+      );
+      border-radius: 50%;
+    }
+
+    /* ── Steam ───────────────────────────────── */
+    .steam {
+      position: absolute;
+      top: -50px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .steam span {
+      display: block;
+      width: 6px;
+      height: 28px;
+      background: rgba(200, 200, 200, 0.5);
+      border-radius: 50%;
+      animation: rise 2.2s ease-in-out infinite;
+    }
+
+    .steam span:nth-child(2) {
+      animation-delay: 0.4s;
+      height: 34px;
+    }
+
+    .steam span:nth-child(3) {
+      animation-delay: 0.8s;
+      height: 22px;
+    }
+
+    @keyframes rise {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scaleX(1);
+      }
+      50% {
+        opacity: 0.6;
+        transform: translateY(-16px) scaleX(1.4);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-36px) scaleX(0.8);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="cup">
+      <div class="cup-rim"></div>
+      <div class="steam">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="branding">
+        <div class="en">Chapati &amp; Karak</div>
+        <div class="ar">چپاتی و کرک</div>
+      </div>
+      <div class="sleeve"></div>
+    </div>
+    <div class="cup-shadow"></div>
+  </div>
+</body>
+</html>
